@@ -63,6 +63,20 @@ uv pip install -e .
 
 This installs a `coqtail-mcp` command that runs the MCP server over stdio.
 
+### Nix
+
+Run `nix build` to build the package or `nix run` to start the server over
+stdio. The server uses the Rocq/Coq installation on your `PATH` or the one
+specified when starting a session.
+
+Run `nix develop` for a shell with Python, the MCP SDK, pytest, and Rocq 9.2.
+From the repository root, run `python -m pytest` to test the checkout or
+`PYTHONPATH=src python -m coqtail_mcp` to start the server from the checkout.
+
+Other flakes can use `packages.<system>.coqtail-mcp` directly or add
+`overlays.default` to their nixpkgs overlays to get `pkgs.coqtail-mcp` built
+with their package set.
+
 ## Claude Code configuration
 
 Register the server with Claude Code by editing `~/.claude.json` (or the
